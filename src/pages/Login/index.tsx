@@ -36,6 +36,7 @@ export const Login = () => {
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    shouldUnregister: false,
   });
 
   const onSubmit = async (data: LoginFormData) => {
@@ -52,6 +53,11 @@ export const Login = () => {
     }
   };
 
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    handleSubmit(onSubmit)(e);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center px-4">
       <Card className="w-full max-w-md">
@@ -63,7 +69,7 @@ export const Login = () => {
           <p className="text-gray-600 mt-2">Entre com suas credenciais</p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleFormSubmit} className="space-y-4">
           <Input
             type="email"
             label="Email"

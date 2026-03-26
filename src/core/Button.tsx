@@ -11,6 +11,7 @@ export const Button = ({
   variant = 'primary',
   size = 'md',
   className = '',
+  type = 'button',
   ...props
 }: ButtonProps) => {
   const baseStyles = 'font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';
@@ -29,6 +30,7 @@ export const Button = ({
 
   return (
     <button
+      type={type}
       className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
       {...props}
     >

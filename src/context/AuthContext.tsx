@@ -55,7 +55,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   const login = async (email: string, password: string) => {
     try {
+      console.log('Attempting login with:', { email, password });
       const response = await api.post('/auth/login', { email, password });
+      console.log('Login response:', response.data);
       const { accessToken, refreshToken, user: userData } = response.data;
 
       localStorage.setItem('accessToken', accessToken);
@@ -63,6 +65,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
       setUser(userData);
     } catch (error) {
+      console.error('Login error:', error);
       throw error;
     }
   };
